@@ -1,6 +1,5 @@
 package com.example.myapplication;
 
-import android.annotation.SuppressLint;
 import android.content.Intent;
 import android.os.Bundle;
 import android.text.Editable;
@@ -8,7 +7,6 @@ import android.text.TextWatcher;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.TextView;
-import com.example.myapplication.ItemDB;
 
 import androidx.appcompat.app.AppCompatActivity;
 
@@ -28,7 +26,6 @@ public class InvManAct extends AppCompatActivity {
     AppDB itemDataBase;
     ItemDB currItem;
 
-    //@SuppressLint("MissingInflatedId")
     @Override
     protected void onCreate(Bundle savedInstanceState){
         super.onCreate(savedInstanceState);
@@ -44,9 +41,6 @@ public class InvManAct extends AppCompatActivity {
         addBtn = findViewById(R.id.Add);
         returnBtn = findViewById(R.id.returnBtn);
         SMSBtn = findViewById(R.id.messageBtn);
-
-        //test item to lookup
-        //itemDataBase.itemDao().insertItem(new ItemDB("Test Item", 123, "C3"));
 
         itemName.addTextChangedListener(new TextWatcher(){
 

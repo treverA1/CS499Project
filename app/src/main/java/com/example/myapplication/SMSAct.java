@@ -20,7 +20,7 @@ public class SMSAct extends AppCompatActivity {
     Button returnBtn;
     TextView statusText;
 
-    private static final int SMSCode = 1;
+    private static final int SMS_PERMISSION_REQUEST = 1;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -36,7 +36,7 @@ public class SMSAct extends AppCompatActivity {
 
         returnBtn.setOnClickListener(v -> {
             Intent btnIntent = new Intent(SMSAct.this, InvManAct.class);
-            startActivity(btnIntent);
+            finish();
         });
     }
 
@@ -53,7 +53,7 @@ public class SMSAct extends AppCompatActivity {
 
             ActivityCompat.requestPermissions(this,
                     new String[]{Manifest.permission.SEND_SMS},
-                    SMSCode);
+                    SMS_PERMISSION_REQUEST);
         }
 
         else {
@@ -79,7 +79,7 @@ public class SMSAct extends AppCompatActivity {
     public void onRequestPermissionsResult(int requestCode, String[] permissions, int[] grantResults) {
         super.onRequestPermissionsResult(requestCode, permissions, grantResults);
 
-        if (requestCode == SMSCode) {
+        if (requestCode == SMS_PERMISSION_REQUEST) {
             if (grantResults.length > 0 && grantResults[0] == PackageManager.PERMISSION_GRANTED) {
                 statusText.setText("Permission granted. Click again to send SMS.");
             } else {

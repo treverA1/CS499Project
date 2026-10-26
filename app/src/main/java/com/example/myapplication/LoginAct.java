@@ -1,6 +1,5 @@
 package com.example.myapplication;
 import android.content.Intent;
-import android.view.View;
 import android.os.Bundle;
 import android.widget.Button;
 import android.widget.EditText;
@@ -28,36 +27,46 @@ public class LoginAct extends AppCompatActivity {
 
         loginDB = AppDB.getDatabase(this);
 
-        loginBtn.setOnClickListener(new View.OnClickListener() {
-             @Override
-            public void onClick(View v) {
-                //username is trimmed to remove any leading white space, same with password
-                String userName = nameText.getText().toString().trim();
-                String userPass = passText.getText().toString().trim();
+        loginBtn.setOnClickListener(v -> {
+            String userName = nameText.getText().toString().trim();
+            //fixed password be trimmed, oops
+            String userPass = passText.getText().toString();
 
-                if(userName.isEmpty() || userPass.isEmpty()){
-                    //Popup bubble text to let user know of misinputs
-                    Toast.makeText(LoginAct.this, "Missing Username or Password", Toast.LENGTH_SHORT).show();
-                    return;
-                }
-
-                UserDB PreExistUser = loginDB.userDao().getUserByUserName(userName);
-
-                //make sure usernames are unique, when using the create account button
-                if(PreExistUser != null){
-                    Toast.makeText(LoginAct.this, "Username already exists", Toast.LENGTH_SHORT).show();
-
-                    //Causes user to go to inventory screen
-                    Intent btnIntent = new Intent(LoginAct.this, InvAct.class);
-                    startActivity(btnIntent);
-
-                    finish();
-                }
-                else {
-                    loginDB.userDao().insertUser(new UserDB(userName, userPass));
-                    Toast.makeText(LoginAct.this, "Account created", Toast.LENGTH_SHORT).show();
-                }
+            if (userName.isEmpty() || userPass.isEmpty()) {
+                //Popup bubble text to let user know of misinputs
+                Toast.makeText(LoginAct.this, "Missing Username or Password", Toast.LENGTH_SHORT).show();
+                return;
             }
+
+            //login now requires user $ pass
+            UserDB user = loginDB.userDao().login(userName, userPass);
+            if (user == null) {
+                //same message for unknown user or wrong password, so attackers can't tell which
+                Toast.makeText(LoginAct.this, "Invalid Username or Password", Toast.LENGTH_SHORT).show();
+                return;
+            }
+
+            startActivity(new Intent(this, InvAct.class));
+            finish();
+        });
+
+        createBtn.setOnClickListener(v -> {
+            String userName = nameText.getText().toString().trim();
+            String userPass = passText.getText().toString();
+
+            if (userName.isEmpty() || userPass.isEmpty()) {
+                //Popup bubble text to let user know of misinputs
+                Toast.makeText(LoginAct.this, "Missing Username or Password", Toast.LENGTH_SHORT).show();
+                return;
+            }
+
+            if (loginDB.userDao().getUserByUserName(userName) != null) {
+                Toast.makeText(LoginAct.this, "That username is taken", Toast.LENGTH_SHORT).show();
+                return;
+            }
+
+            loginDB.userDao().insertUser(new UserDB(userName, userPass));
+            Toast.makeText(LoginAct.this, "Account creation successful, please log in", Toast.LENGTH_SHORT).show();
         });
     }
 }

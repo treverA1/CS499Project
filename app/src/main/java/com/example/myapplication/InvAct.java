@@ -1,7 +1,6 @@
 package com.example.myapplication;
 import android.content.Intent;
 import android.os.Bundle;
-import android.view.View;
 import android.widget.Button;
 
 
@@ -13,7 +12,7 @@ import java.util.List;
 
 public class  InvAct extends AppCompatActivity {
 
-    RecyclerView gridView;
+    RecyclerView recyclerView;
     Button manageBtn;
 
     List<ItemDB> itemList;
@@ -26,10 +25,10 @@ public class  InvAct extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.inventory_layout);
 
-        gridView = findViewById(R.id.gridRecyclerView);
+        recyclerView = findViewById(R.id.gridRecyclerView);
         manageBtn = findViewById(R.id.manageBtn);
 
-        gridView.setLayoutManager(new LinearLayoutManager(this));
+        recyclerView.setLayoutManager(new LinearLayoutManager(this));
 
         invDB = AppDB.getDatabase(this);
 
@@ -42,22 +41,16 @@ public class  InvAct extends AppCompatActivity {
     }
 
     //load items from database
-    private void loadItems(){
-        AppDB ItemData = AppDB.getDatabase(this);
-        itemList = ItemData.itemDao().getAllItems();
-
-        cellAdapt = new InvCellAdapt(itemList, ItemData.itemDao());
-        gridView.setAdapter(cellAdapt);
+    protected void loadItems() {
+        itemList = invDB.itemDao().getAllItems();
+        cellAdapt = new InvCellAdapt(itemList);
+        recyclerView.setAdapter(cellAdapt);
     }
 
-    //resume function will refresh inventory screen when coming from management screen.
     @Override
-    protected void onResume() {
+    //run on first launch and every time you come back
+    protected void onResume(){
         super.onResume();
-
-        itemList = invDB.itemDao().getAllItems();
-
-        cellAdapt = new InvCellAdapt(itemList, invDB.itemDao());
-        gridView.setAdapter(cellAdapt);
+        loadItems();
     }
 }

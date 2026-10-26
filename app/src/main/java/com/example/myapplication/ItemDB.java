@@ -1,11 +1,10 @@
 package com.example.myapplication;
-import androidx.room.Dao;
 import androidx.room.Entity;
 import androidx.room.PrimaryKey;
 
 @Entity(tableName = "Items")
 public class ItemDB {
-    //Unique ID for each user
+    //Creates new item
     @PrimaryKey(autoGenerate = true)
     public int id;
     public String itemName;
