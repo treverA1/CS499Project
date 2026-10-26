@@ -20,5 +20,6 @@ room-runtime = { group = "androidx.room", name = "room-runtime", version.ref = "
 room-compiler = { group = "androidx.room", name = "room-compiler", version.ref = "roomCompiler" }
 
 [plugins]
+room = { id = "androidx.room", version.ref = "roomRuntime" }
 android-application = { id = "com.android.application", version.ref = "agp" }
 
