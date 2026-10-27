@@ -8,6 +8,7 @@ import android.widget.Button;
 import android.widget.EditText;
 import android.widget.TextView;
 
+import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 
 public class InvManAct extends AppCompatActivity {
@@ -51,7 +52,7 @@ public class InvManAct extends AppCompatActivity {
                 currItem = itemDataBase.itemDao().getItemByName(name);
 
                 if (currItem != null){
-                    itemData.setText("Item: " + currItem.itemName + "\nQty: " + currItem.itemQuant + "\n Location: " + currItem.itemLoc);
+                    showItem(currItem);
 
                 }
                 else{
@@ -72,7 +73,7 @@ public class InvManAct extends AppCompatActivity {
         //increase amount of item
         incBtn.setOnClickListener(v -> {
             if (currItem != null){
-                itemDataBase.itemDao().increaseQty(currItem.itemName);
+                itemDataBase.itemDao().increaseQty(currItem.id);
                 refreshItem();
             }
         });
@@ -80,44 +81,48 @@ public class InvManAct extends AppCompatActivity {
         //decrease
         decBtn.setOnClickListener(v -> {
             if (currItem != null){
-                itemDataBase.itemDao().decreaseQty(currItem.itemName);
+                itemDataBase.itemDao().decreaseQty(currItem.id);
                 refreshItem();
             }
         });
 
         //delete
         delBtn.setOnClickListener(v -> {
-            if (currItem != null){
-                itemDataBase.itemDao().deleteByName(currItem.itemName);
-                itemData.setText("Item Deleted");
-                itemName.setText("");
-                currItem = null;
+            if (currItem != null) {
+                return;
             }
+            //Removal confirmation
+            new AlertDialog.Builder(this).setTitle("Remove part?").setMessage("Remove " + currItem.itemName + " (" + currItem.partNumber + ") from inventory?")
+                    .setPositiveButton("Remove", (dialog, which) -> {
+
+                        itemDataBase.itemDao().deactivate(currItem.id);
+                        itemData.setText("Item removed");
+                        itemName.setText("");
+                        currItem = null;
+
+                    }).setNegativeButton("Cancel", null).show();
         });
 
         addBtn.setOnClickListener(v -> {
-            //eliminates any extra space that was added
-            String ItName = itemName.getText().toString().trim();
 
-            if (ItName.isEmpty()){
-                itemData.setText("Enter item name");
+            String newItemName = itemName.getText().toString().trim();
+            String partNumber = partNumberText.getText().toString().trim().toUpperCase();
+
+            if (newItemName.isEmpty() || partNumber.isEmpty()){
+                itemData.setText("Enter item name and part number");
                 return;
             }
 
-            ItemDB itemExists = itemDataBase.itemDao().getItemByName(ItName);
-
-            if (itemExists == null){
-                ItemDB newItem = new ItemDB(ItName, 1, "Unknown");
-
-                itemDataBase.itemDao().insertItem(newItem);
-
-                itemData.setText("Item Added: " + ItName);
-
-                currItem = newItem;
+            if (itemDataBase.itemDao().getItemByPartNumber(partNumber) != null) {
+                itemData.setText("Part number " + partNumber + " is already in use");
+                return;
             }
-            else {
-                itemData.setText("Item already in system");
-            }
+
+            ItemDB newItem = new ItemDB (partNumber, newItemName, 1, "Unknown");
+            newItem.id = (int)itemDataBase.itemDao().insertItem(newItem);
+            currItem = newItem;
+            showItem(newItem);
+
         });
 
         //allows return to same inventory status without creating a new instance
@@ -132,10 +137,14 @@ public class InvManAct extends AppCompatActivity {
 
     }
 
+    //method to show item to user
+    private void showItem(ItemDB item){
+        itemData.setText("Item: " + item.partNumber + "\nItem: " + item.itemName + "\nQty: " + item.itemQuant + "\nLocation: " + item.itemLoc);
+    }
+
     //function for refreshing the app whenever a change is made
     private void refreshItem() {
         currItem = itemDataBase.itemDao().getItemByName(currItem.itemName);
-
-        itemData.setText("Item: " + currItem.itemName + "\nQty: " + currItem.itemQuant + "\n Location: " + currItem.itemLoc);
+        showItem(currItem);
     }
 }
