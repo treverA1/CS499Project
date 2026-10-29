@@ -11,8 +11,12 @@ import android.widget.TextView;
 import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 
+import com.example.myapplication.data.AppDB;
+import com.example.myapplication.data.ItemDB;
+
 public class InvManAct extends AppCompatActivity {
     EditText itemName;
+    EditText partNumberText;
     TextView itemData;
     Button incBtn;
     Button decBtn;

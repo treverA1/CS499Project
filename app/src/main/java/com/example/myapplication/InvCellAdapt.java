@@ -7,6 +7,8 @@ import android.widget.TextView;
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 
+import com.example.myapplication.data.ItemDB;
+
 import java.util.List;
 
 public class InvCellAdapt  extends RecyclerView.Adapter<InvCellAdapt.ViewHolder> {

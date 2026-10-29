@@ -8,6 +8,9 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
+import com.example.myapplication.data.AppDB;
+import com.example.myapplication.data.ItemDB;
+
 import java.util.List;
 
 public class  InvAct extends AppCompatActivity {

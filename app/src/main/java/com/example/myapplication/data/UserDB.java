@@ -1,4 +1,4 @@
-package com.example.myapplication;
+package com.example.myapplication.data;
 import androidx.room.Entity;
 import androidx.room.PrimaryKey;
 
@@ -11,11 +11,11 @@ public class UserDB {
 
     //Password here is not encrypted and won't be in future uses in this project, as it is not required
     //If it was real world It would be encrypted here
-    public String userPassWord;
+    public String userPassword;
 
     //Function to create new users
-    public UserDB(String userName, String userPassWord){
+    public UserDB(String userName, String userPassword){
         this.userName = userName;
-        this.userPassWord = userPassWord;
+        this.userPassword = userPassword;
     }
 }

@@ -1,6 +1,7 @@
-package com.example.myapplication;
+package com.example.myapplication.data;
 import androidx.room.Dao;
 import androidx.room.Insert;
+import androidx.room.OnConflictStrategy;
 import androidx.room.Query;
 
 import java.util.List;
@@ -14,7 +15,7 @@ public interface ItemDao {
     @Query("SELECT * FROM Items WHERE id = :id")
     ItemDB getItemByID(int id);
 
-    @Query("SELECT * FROM Items WHERE partNumber = partNumber LIMIT 1")
+    @Query("SELECT * FROM Items WHERE partNumber = :partNumber LIMIT 1")
     ItemDB getItemByPartNumber(String partNumber);
 
     @Query("SELECT * FROM Items WHERE itemName = :name LIMIT 1")

@@ -17,13 +17,13 @@
         app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintWidth_percent="0.5"
         android:textSize="20sp"
-        android:tools="Placeholder" />
+        tools:text ="Placeholder" />
 
     <TextView
         android:id="@+id/ItemQuant"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:tools="Placeholder"
+        tools:text ="Placeholder"
         android:textSize="20sp"
         app:layout_constraintStart_toEndOf="@+id/Item"
         app:layout_constraintWidth_percent="0.2"
@@ -33,7 +33,7 @@
         android:id="@+id/ItemLoc"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:tools="Placeholder"
+        tools:text ="Placeholder"
         android:textSize="20sp"
         app:layout_constraintStart_toEndOf="@+id/ItemQuant"
         app:layout_constraintWidth_percent="0.3"

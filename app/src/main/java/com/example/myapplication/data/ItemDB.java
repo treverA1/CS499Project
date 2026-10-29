@@ -1,4 +1,4 @@
-package com.example.myapplication;
+package com.example.myapplication.data;
 import androidx.annotation.NonNull;
 import androidx.room.Entity;
 import androidx.room.PrimaryKey;
@@ -6,7 +6,7 @@ import androidx.room.Index;
 import androidx.room.ColumnInfo;
 
 //partNumber is what the barcode encodes and must be unique
-@Entity(tableName = "Items", indices = {@Index(value = "partNumber", unique = ture)})
+@Entity(tableName = "Items", indices = {@Index(value = "partNumber", unique = true)})
 public class ItemDB {
 
     //Unique ID for each item
