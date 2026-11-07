@@ -13,7 +13,10 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.app.ActivityCompat;
 import androidx.core.content.ContextCompat;
 
-public class SMSAct extends AppCompatActivity {
+import com.example.myapplication.ui.RequireLoginActivity;
+import com.example.myapplication.ui.manage.ManagePartActivity;
+
+public class SMSAct extends RequireLoginActivity {
     EditText phoneNumber;
     Button sendTxt;
 
@@ -25,6 +28,7 @@ public class SMSAct extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        if (isFinishing()) return;
         setContentView(R.layout.sms_layout);
 
         phoneNumber = findViewById(R.id.phoneNumber);
@@ -35,7 +39,7 @@ public class SMSAct extends AppCompatActivity {
         sendTxt.setOnClickListener(v -> sendSMS());
 
         returnBtn.setOnClickListener(v -> {
-            Intent btnIntent = new Intent(SMSAct.this, InvManAct.class);
+            Intent btnIntent = new Intent(SMSAct.this, ManagePartActivity.class);
             finish();
         });
     }

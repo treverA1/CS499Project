@@ -24,10 +24,10 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
-        <activity android:name=".InvAct"
+        <activity android:name=".ui.inventory.InventoryActivity"
             android:exported="false">
         </activity>
-        <activity android:name=".InvManAct"
+        <activity android:name=".ui.manage.ManagePartActivity"
             android:exported="false">
         </activity>
         <activity android:name=".SMSAct"

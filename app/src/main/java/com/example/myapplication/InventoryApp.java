@@ -2,10 +2,13 @@ package com.example.myapplication;
 
 import android.app.Application;
 import com.example.myapplication.data.AppDB;
+import com.example.myapplication.data.PartRepository;
 import com.example.myapplication.data.UserRepository;
 import com.example.myapplication.domain.auth.AuthService;
 import com.example.myapplication.domain.auth.LocalAuthService;
+import com.example.myapplication.domain.auth.PasswordHasher;
 import com.example.myapplication.domain.auth.SessionManager;
+import com.example.myapplication.domain.validation.InputValidator;
 
 import java.util.concurrent.Executor;
 import java.util.concurrent.ExecutorService;
@@ -20,6 +23,8 @@ public class InventoryApp extends Application{
     public UserRepository userRepository;
     public SessionManager sessionManager;
     public AuthService authService;
+    public PartRepository partRepository;
+    public InputValidator inputValidator;
 
     @Override
     public void onCreate(){
@@ -28,7 +33,9 @@ public class InventoryApp extends Application{
         database = AppDB.getDatabase(this);
         userRepository = new UserRepository(database.userDao());
         sessionManager = new SessionManager();
-        authService = new LocalAuthService(userRepository, sessionManager);
+        authService = new LocalAuthService(userRepository, sessionManager, new PasswordHasher(), System::currentTimeMillis);
+        partRepository = new PartRepository(database.itemDao());
+        inputValidator = new InputValidator();
     }
 
 }

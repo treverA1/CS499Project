@@ -10,12 +10,11 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.lifecycle.ViewModelProvider;
 
 
-import com.example.myapplication.InvAct;
+import com.example.myapplication.ui.RequireLoginActivity;
+import com.example.myapplication.ui.inventory.InventoryActivity;
 import com.example.myapplication.R;
-import com.example.myapplication.data.AppDB;
-import com.example.myapplication.data.UserDB;
 
-public class LoginActivity extends AppCompatActivity {
+public class LoginActivity extends RequireLoginActivity {
 
     private LoginViewModel viewModel;
     private EditText nameText;
@@ -58,7 +57,7 @@ public class LoginActivity extends AppCompatActivity {
 
         switch (state.status) {
             case LOGGED_IN:
-                startActivity(new Intent(this, InvAct.class));
+                startActivity(new Intent(this, InventoryActivity.class));
                 finish();
                 break;
 

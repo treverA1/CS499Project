@@ -1,4 +1,5 @@
 package com.example.myapplication.data;
+import androidx.lifecycle.LiveData;
 import androidx.room.Dao;
 import androidx.room.Insert;
 import androidx.room.OnConflictStrategy;
@@ -8,9 +9,6 @@ import java.util.List;
 
 @Dao
 public interface ItemDao {
-
-    @Query("SELECT * FROM Items WHERE active = 1 ORDER BY itemName")
-    List<ItemDB> getAllItems();
 
     @Query("SELECT * FROM Items WHERE id = :id")
     ItemDB getItemByID(int id);
@@ -35,5 +33,12 @@ public interface ItemDao {
     //Throws an exception if the part number already exists
     @Insert(onConflict = OnConflictStrategy.ABORT)
     long insertItem(ItemDB item);
+
+    //Observed queries: Room runs these in the background and re-sends the result automatically when the table changes
+    @Query("SELECT * FROM Items WHERE active = 1 ORDER BY itemName")
+    LiveData<List<ItemDB>> observeAllItems();
+
+    @Query("SELECT * FROM Items WHERE id = :id")
+    LiveData<ItemDB> observeItemById(int id);
 
 }

@@ -18,4 +18,12 @@ public class UserRepository {
     public void insert(UserDB user){
         userDao.insertUser(user);
     }
+
+    public int count(){
+        return userDao.countUsers();
+    }
+
+    public void update(UserDB user){
+        userDao.updateUser(user);
+    }
 }

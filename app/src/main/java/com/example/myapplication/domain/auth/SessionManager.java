@@ -1,7 +1,6 @@
 package com.example.myapplication.domain.auth;
 
 import com.example.myapplication.data.UserDB;
-
 //Remembers who is logged in for as long asd the app is running
 public class SessionManager {
 
@@ -23,4 +22,11 @@ public class SessionManager {
         currentUser = null;
     }
 
+    public synchronized Role role(){
+        return currentUser == null ? null : Role.valueOf(currentUser.role);
+    }
+
+    public synchronized boolean isSupervisor(){
+        return role() == Role.SUPERVISOR;
+    }
 }

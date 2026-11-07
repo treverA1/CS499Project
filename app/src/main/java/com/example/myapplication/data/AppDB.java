@@ -8,7 +8,7 @@ import androidx.room.migration.Migration;
 import androidx.sqlite.db.SupportSQLiteDatabase;
 
 //Create database table with using room
-@Database(entities = {UserDB.class, ItemDB.class}, version = 3)
+@Database(entities = {UserDB.class, ItemDB.class}, version = 4)
 public abstract class AppDB extends RoomDatabase{
 
     //to insert users into the database
@@ -32,12 +32,32 @@ public abstract class AppDB extends RoomDatabase{
         }
     };
 
+    // Version 3 -> 4: replaces plaintext passwords with salted hashes, adds roles and lockout.
+    // Plaintext passwords can't be hashed in SQL, so the Users table is recreated and
+    // existing test accounts are removed. Items are not affected.
+    static final Migration MIGRATION_3_4 = new Migration(3, 4) {
+        @Override
+        public void migrate(@NonNull SupportSQLiteDatabase db) {
+            db.execSQL("DROP TABLE IF EXISTS `Users`");
+            db.execSQL("CREATE TABLE IF NOT EXISTS `Users` ("
+                    + "`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, "
+                    + "`userName` TEXT NOT NULL, "
+                    + "`passwordHash` BLOB NOT NULL, "
+                    + "`salt` BLOB NOT NULL, "
+                    + "`role` TEXT NOT NULL, "
+                    + "`failedAttempts` INTEGER NOT NULL, "
+                    + "`lockedUntil` INTEGER NOT NULL, "
+                    + "`phone` TEXT)");
+            db.execSQL("CREATE UNIQUE INDEX IF NOT EXISTS `index_Users_userName` ON `Users` (`userName`)");
+        }
+    };
+
     //Database creation
     public static AppDB getDatabase(Context context){
         if (INSTANCE == null){
             synchronized (AppDB.class){
                 if (INSTANCE == null){
-                    INSTANCE = Room.databaseBuilder(context.getApplicationContext(), AppDB.class,"user_db").addMigrations(MIGRATION_2_3).allowMainThreadQueries().build();
+                    INSTANCE = Room.databaseBuilder(context.getApplicationContext(), AppDB.class,"user_db").addMigrations(MIGRATION_2_3, MIGRATION_3_4).build();
                 }
             }
         }
