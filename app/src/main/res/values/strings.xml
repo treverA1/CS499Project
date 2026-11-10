@@ -2,8 +2,6 @@
     <string name="app_name">My Application</string>
     <string name="find_part_title">Find a part</string>
     <string name="hint_item_name">Item name</string>
-    <string name="no_part_selected">Search for a part or pick one from the list</string>
-    <string name="part_not_found">Item not found</string>
     <string name="part_details">Part: %1$s\nItem: %2$s\nQty: %3$d\nLocation: %4$s</string>
     <string name="decrease_qty">Decrease</string>
     <string name="increase_qty">Increase</string>
@@ -15,4 +13,6 @@
     <string name="add_part">Add part</string>
     <string name="sms_notifications">SMS notifications</string>
     <string name="back_to_inventory">Back to inventory</string>
+    <string name="part_not_found">No matching parts</string>
+    <string name="no_part_selected">Search for a part, then tap it</string>
 </resources>

@@ -9,7 +9,12 @@ import androidx.lifecycle.Transformations;
 import androidx.lifecycle.ViewModel;
 import androidx.lifecycle.ViewModelProvider;
 import androidx.lifecycle.viewmodel.CreationExtras;
-
+import android.os.Handler;
+import android.os.Looper;
+import androidx.lifecycle.Observer;
+import com.example.myapplication.domain.search.PartSearchIndex;
+import java.util.Collections;
+import java.util.List;
 import com.example.myapplication.InventoryApp;
 import com.example.myapplication.data.ItemDB;
 import com.example.myapplication.data.PartRepository;
@@ -21,6 +26,20 @@ import java.util.concurrent.Executor;
 //Management screen logic: find, adjust, add, and remove parts.
 public class ManagePartViewModel extends ViewModel {
 
+    private final LiveData<List<ItemDB>> allParts;
+
+    private final Observer<List<ItemDB>> indexBuilder;
+
+    private volatile PartSearchIndex index = new PartSearchIndex(Collections.emptyList());
+
+    private volatile String lastQuery = "";
+
+    private final MutableLiveData<List<ItemDB>> searchResults = new MutableLiveData<>(Collections.emptyList());
+
+    private final Handler debounceHandler = new Handler(Looper.getMainLooper());
+
+    static final long DEBOUNCE_MILLIS = 150;
+    private Runnable pendingSearch;
     private final PartRepository repo;
     private final InputValidator validator;
     private final SessionManager session;
@@ -38,8 +57,16 @@ public class ManagePartViewModel extends ViewModel {
         this.validator = validator;
         this.session = session;
         this.executor = executor;
-        selectedPart = Transformations.switchMap(selectedId,
-                id -> id == null ? new MutableLiveData<>(null) : repo.observeById(id));
+        selectedPart = Transformations.switchMap(selectedId, id -> id == null ? new MutableLiveData<>(null) : repo.observeById(id));
+
+        allParts = repo.observeAll();
+        indexBuilder = parts -> executor.execute(() -> {
+            index = new PartSearchIndex(parts);
+            runSearch(lastQuery);
+        });
+
+        allParts.observeForever(indexBuilder);
+
     }
 
     //The screen uses this to decide which controls to show.
@@ -55,17 +82,33 @@ public class ManagePartViewModel extends ViewModel {
         selectedId.setValue(id);
     }
 
-    //Exact-name lookup on every keystroke.
-    public void searchByName(String text) {
-        String name = text == null ? "" : text.trim();
-        if (name.isEmpty()) {
-            selectedId.setValue(null);
+    public LiveData<List<ItemDB>> getSearchResults() {
+        return searchResults;
+    }
+
+    // Called on every keystroke; waits until typing pauses, then searches off the main thread.
+    public void search(String text) {
+        lastQuery = text == null ? "" : text;
+        if (pendingSearch != null) debounceHandler.removeCallbacks(pendingSearch);
+        if (lastQuery.trim().isEmpty()) {
+            searchResults.setValue(Collections.emptyList());
             return;
         }
-        executor.execute(() -> {
-            ItemDB part = repo.findByName(name);
-            selectedId.postValue(part == null ? null : part.id);
-        });
+        String query = lastQuery;
+        pendingSearch = () -> executor.execute(() -> runSearch(query));
+        debounceHandler.postDelayed(pendingSearch, DEBOUNCE_MILLIS);
+    }
+
+    private void runSearch(String query) {
+        searchResults.postValue(query.trim().isEmpty()
+                ? Collections.emptyList()
+                : index.search(query));
+    }
+
+    @Override
+    protected void onCleared() {
+        allParts.removeObserver(indexBuilder);
+        debounceHandler.removeCallbacksAndMessages(null);
     }
 
     public void increase() {

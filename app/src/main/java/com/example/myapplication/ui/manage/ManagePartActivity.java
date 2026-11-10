@@ -13,11 +13,14 @@ import android.widget.Toast;
 import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.lifecycle.ViewModelProvider;
+import androidx.recyclerview.widget.LinearLayoutManager;
+import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.myapplication.R;
 import com.example.myapplication.SMSAct;
 import com.example.myapplication.data.ItemDB;
 import com.example.myapplication.ui.RequireLoginActivity;
+import com.example.myapplication.ui.inventory.PartListAdapter;
 
 /** Management screen: forwards input to ManagePartViewModel and draws the selected part. */
 public class ManagePartActivity extends RequireLoginActivity {
@@ -60,8 +63,19 @@ public class ManagePartActivity extends RequireLoginActivity {
         Button addBtn = findViewById(R.id.addBtn);
         Button smsBtn = findViewById(R.id.smsBtn);
         Button backBtn = findViewById(R.id.backBtn);
+        TextView noResultsText = findViewById(R.id.noResultsText);
+        RecyclerView resultsList = findViewById(R.id.searchResults);
+        resultsList.setLayoutManager(new LinearLayoutManager(this));
+        PartListAdapter resultsAdapter = new PartListAdapter(part -> viewModel.selectPart(part.id));
+        resultsList.setAdapter(resultsAdapter);
 
         viewModel = new ViewModelProvider(this, ManagePartViewModel.FACTORY).get(ManagePartViewModel.class);
+
+        viewModel.getSearchResults().observe(this, results -> {
+            resultsAdapter.submitList(results);
+            noResultsText.setVisibility(
+                    results.isEmpty() && searchText.length() > 0 ? View.VISIBLE : View.GONE);
+        });
 
         // Opened from a row in the inventory list: select that part (only on first creation)
         int partId = getIntent().getIntExtra(EXTRA_PART_ID, -1);
@@ -73,13 +87,15 @@ public class ManagePartActivity extends RequireLoginActivity {
             @Override public void beforeTextChanged(CharSequence s, int start, int count, int after) { }
             @Override public void onTextChanged(CharSequence s, int start, int before, int count) { }
             @Override public void afterTextChanged(Editable s) {
-                viewModel.searchByName(s.toString());
+                viewModel.search(s.toString());
             }
         });
 
+        //buttons
         decBtn.setOnClickListener(v -> viewModel.decrease());
         incBtn.setOnClickListener(v -> viewModel.increase());
         removeBtn.setOnClickListener(v -> confirmRemove());
+
         addBtn.setOnClickListener(v -> viewModel.add(
                 newNameText.getText().toString(),
                 newPartNumberText.getText().toString(),
@@ -106,8 +122,6 @@ public class ManagePartActivity extends RequireLoginActivity {
         if (hasPart) {
             partDetails.setText(getString(R.string.part_details,
                     part.partNumber, part.itemName, part.itemQuant, part.itemLoc));
-        } else if (searchText.length() > 0) {
-            partDetails.setText(R.string.part_not_found);
         } else {
             partDetails.setText(R.string.no_part_selected);
         }
