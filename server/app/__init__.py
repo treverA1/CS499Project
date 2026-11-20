@@ -23,7 +23,12 @@ def create_app(config_class=Config):
 
     from .routes.health import bp as health_bp
     from .routes.auth import bp as auth_bp
+    from .routes.parts import bp as parts_bp
+    from .routes.reports import bp as reports_bp
     app.register_blueprint(health_bp, url_prefix="/api/v1")
     app.register_blueprint(auth_bp, url_prefix="/api/v1/auth")
+    app.register_blueprint(parts_bp, url_prefix="/api/v1/parts")
+    app.register_blueprint(reports_bp, url_prefix="/api/v1/reports")
+    return app
 
     return app
