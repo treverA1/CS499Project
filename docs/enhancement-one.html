@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Software Design and Engineering | Trever Andrew ePortfolio</title>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="inner">
+      <a class="brand" href="index.html">Trever Andrew <span>ePortfolio</span></a>
+      <nav aria-label="Main">
+        <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="code-review.html">Code Review</a></li>
+        <li><a href="enhancement-one.html" aria-current="page">Software Design</a></li>
+        <li><a href="enhancement-two.html">Algorithms</a></li>
+        <li><a href="enhancement-three.html">Databases</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <p class="eyebrow">Enhancement One</p>
+    <h1>Software Design and Engineering</h1>
+    <table class="facts">
+      <tr><th>Artifact</th><td>Inventory app, CS 360: Mobile Architecture and Programming (Java, Android)</td></tr>
+    </table>
+    <div class="actions">
+      <a class="button primary" href="files/narrative-enhancement-one.pdf">Narrative (PDF)</a>
+      <a class="button" href="https://github.com/treverA1/CS499Project/tree/enhancement-1-software-design">Enhanced code on GitHub</a>
+      <a class="button" href="https://github.com/treverA1/CS499Project/tree/v1">Original code on GitHub</a>
+    </div>
+
+    <h2>What Changed</h2>
+    <ul>
+      <li><strong>MVVM architecture.</strong> Activities only display data; ViewModels hold screen logic; repositories are
+          the only code that touches the database; database work moved off the main thread.</li>
+      <li><strong>Authentication rebuilt.</strong> Salted PBKDF2 password hashing (600,000 iterations), constant-time
+          comparison, account lockout after five failures, and equal response time for unknown usernames.</li>
+      <li><strong>Roles.</strong> Supervisors add and remove parts; technicians look up and adjust them. The rule is enforced in
+          the ViewModel, not only by hiding buttons.</li>
+      <li><strong>Both login bypasses closed.</strong> The password is actually checked, and every screen except login is
+          non-exported and sends anyone not logged in back to the login screen.</li>
+      <li><strong>Safe schema changes.</strong> Versioned Room migrations add unique part numbers, stop negative stock, and
+          keep removed parts for history, without wiping existing data.</li>
+    </ul>
+
+    <h2 id="narrative">Narrative</h2>
+    <div class="narrative">
+
+<p>My artifact was created while taking CS360, it is a very basic inventory app with most of it's intended features either not working or not implemented. In it's original form it has four screens: a login, inventory, inventory management, and a screen just for sending a text message and gaining permission. I picked this app because it was the perfect framework to make it something entirely better, barring the number of basic bugs I had to fix before even getting to the enhancement. When I reviewed it for the code review, the biggest problem was security. Anyone who typed a username that already existed got logged in without the password ever being checked. Passwords were stored in plaintext. On top of that, every screen in the app was exported in the manifest, so another app, or a single adb command, could open the inventory screens directly and skip the login completely. The code was Activity-centric in design, where each screen read the input, made the decisions, and talked to the database all in the same place, with every database query running on the main thread, not very friendly modern software design.</p>
+<p><strong><u>Structure and design</u></strong></p>
+<p>To start on the enhancement, the biggest change was moving over to an Model-View-ViewModel structure, or which Android refers to as UI layer (View) -&gt; Domain layer (ViewModel) -&gt; Data layer (model). The Actvivity files only show the view or the UI now, the ViewModels give all the business rules and logic, then the repositories communicate the data to the database. A small app container class builds these pieces once and hands them out, and the database work runs on a background thread, so I was able to remove allowMainThreadQueries().</p>
+<p><strong><u>Security</u></strong></p>
+<p>Passwords are now hashed with PBKDF2 using random salt for each user and compared in canstant time. Accounts become locked out for 15 minutes after 5 failed attempts. Response time for both invalid password and/or username is the same time so attackers cannot derive information from that (OWASP Foundation. , n.d.).</p>
+<p><strong><u>Actual role based option</u></strong></p>
+<p>Supervisors can add or remove parts; technicians can look up parts and change quantities. The cool part: While the real role checks happen in the view model, still preveting technicians from having access to those buttons, the buttons for adding and removing are hidden from technicians.</p>
+<p><strong><u>Room changes:</u></strong></p>
+<p>Although it may not fit into category 1, I fixed a lot of the parameters for the database. Migrations have been implemented. Items now have a unique part number, which the barcode scanner will use. Updates target one item by its ID instead of every item with the same name, quantity can no longer go below zero, and parts are deactivated instead of deleted so their history is kept.</p>
+<p><strong><u>Outcomes:</u></strong></p>
+<p>Outcome 4 is met through the MVVM restructure, Jetpack ViewModel and LiveData, Room migrations with exported schemas. Outcome 5 is met by finding and closing login byspasses, replacing plaintext passwords with salted hashing, adding lockouts, roles and protected screens. Outcome three (designing and evaluating solutions while managing trade-offs) is partly met through decisions I had to make and justify along the way, such as choosing the password hashing iteration count, deciding how many background threads the app needed, and choosing to remove existing test accounts during the password migration because plaintext passwords cannot be hashed inside a SQL migration.</p>
+<p><strong><u>Reflection:</u></strong></p>
+<p>I absolutely bit off more than I could chew hereI have yet to implement the barcode scanner and setup a test suite. I think the biggest hold up was the implementation and assurance of security to include the role specific rules. There were so many more requirements than I was expecting to code the more I looked into it. Other than that the implementation of MVVM had me rewrite a lot of things, but really only split up code I already had into Views / ViewModels with the implementation of Android lifecycles. I also learned about database migrations, Room tracks a version number inside the database file and will crash the app on launch if the version changes without a migration, which my original app was one schema change away from doing. And I learned why database work has to stay off the main thread, because it causes the app to freeze or even crash if there isn't a response within a certain amount of time, which is why the current way in my app is ViewModel hands work to a background thread and gets the result back to the screen. Which brings me to a change in design for category three, can I keep room and still implement a full-stack? I was not expecting to work the database so much for category 1 but I got carried away with it as I redesigned the inventory and do not want to scrap it.</p>
+<p>References (for the work in my project):</p>
+<p>OWASP Foundation. (n.d.). <em>Input validation cheat sheet</em>. OWASP Cheat Sheet Series. <a href="https://cheatsheetseries.owasp.org/cheatsheets/Input_Validation_Cheat_Sheet.html?utm_source=chatgpt.com">https://cheatsheetseries.owasp.org/cheatsheets/Input_Validation_Cheat_Sheet.html</a></p>
+<p>OWASP Foundation. (n.d.). <em>Password storage cheat sheet</em>. OWASP Cheat Sheet Series. <a href="https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html?utm_source=chatgpt.com">https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html</a></p>
+<p>OWASP Foundation. (n.d.). <em>Authentication cheat sheet</em>. OWASP Cheat Sheet Series. <a href="https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html?utm_source=chatgpt.com">https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html</a></p>
+<p>Google. (n.d.). <em>Android architecture</em>. Android Developers. <a href="https://developer.android.com/courses/pathways/android-architecture?utm_source=chatgpt.com">https://developer.android.com/courses/pathways/android-architecture</a></p>
+<p>Google. (n.d.). <em>Migrate your Room database</em>. Android Developers. <a href="https://developer.android.com/training/data-storage/room/migrating-db-versions?utm_source=chatgpt.com">https://developer.android.com/training/data-storage/room/migrating-db-versions</a></p>
+<p>MojoAuth. (n.d.). <em>PBKDF2 in Java: A comprehensive guide</em>. <a href="https://mojoauth.com/security-guides/pbkdf2-in-java?utm_source=chatgpt.com">https://mojoauth.com/security-guides/pbkdf2-in-java</a></p>
+<p>Google. (n.d.). <em>Display content edge-to-edge</em>. Android Developers. <a href="https://developer.android.com/training/system-ui/visibility?utm_source=chatgpt.com">https://developer.android.com/training/system-ui/visibility</a></p>
+<p>Google. (n.d.). <em>Lifecycle-aware components</em>. Android Developers. <a href="https://developer.android.com/topic/libraries/architecture/lifecycle?utm_source=chatgpt.com">https://developer.android.com/topic/libraries/architecture/lifecycle</a></p>
+
+    </div>
+
+    <h2 id="files">Files</h2>
+    <ul>
+      <li><a href="files/enhancement-one-original-code.zip" download>Original code</a></li>
+      <li><a href="files/enhancement-one-enhanced-code.zip" download>Enhanced code</a></li>
+    </ul>
+  </main>
+  <footer>
+    <div class="inner">
+      CS 499 Computer Science Capstone &middot; Southern New Hampshire University &middot;
+      <a href="https://github.com/treverA1/CS499Project">Source code on GitHub</a>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Algorithms and Data Structures | Trever Andrew ePortfolio</title>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="inner">
+      <a class="brand" href="index.html">Trever Andrew <span>ePortfolio</span></a>
+      <nav aria-label="Main">
+        <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="code-review.html">Code Review</a></li>
+        <li><a href="enhancement-one.html">Software Design</a></li>
+        <li><a href="enhancement-two.html" aria-current="page">Algorithms</a></li>
+        <li><a href="enhancement-three.html">Databases</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <p class="eyebrow">Enhancement Two</p>
+    <h1>Algorithms and Data Structures</h1>
+    <table class="facts">
+      <tr><th>Artifact</th><td>Same inventory app, after Enhancement One</td></tr>
+    </table>
+    <div class="actions">
+      <a class="button primary" href="files/narrative-enhancement-two.pdf">Narrative (PDF)</a>
+      <a class="button" href="https://github.com/treverA1/CS499Project/tree/enhacement-2-algorithm">Enhanced code on GitHub</a>
+      <a class="button" href="https://github.com/treverA1/CS499Project/tree/v1">Original code on GitHub</a>
+    </div>
+
+    <h2>What Changed</h2>
+    <ul>
+      <li><strong>Trie</strong> for search as you type: cost depends on what was typed and how many results there are,
+          not on the size of the inventory.</li>
+      <li><strong>BK-tree</strong> for typos, organized by edit distance, so "hydrolic pump" still finds "Hydraulic Pump."</li>
+      <li><strong>Levenshtein edit distance</strong> with the Wagner&ndash;Fischer dynamic programming method, using two rows
+          of memory.</li>
+      <li><strong>One ranked index</strong> over names, each word, and part numbers: exact, then prefix, then closest typo.</li>
+      <li><strong>No query per keystroke:</strong> the index rebuilds in the background only when parts change, and typing
+          is debounced by 150&nbsp;ms.</li>
+      <li><strong>25 JUnit tests and a benchmark</strong> on 10,000 sample parts.</li>
+    </ul>
+
+    <h2>Measured Results</h2>
+    <div class="table-wrap">
+    <table class="data">
+      <thead><tr><th>Search</th><th>Before</th><th>After</th></tr></thead>
+      <tbody>
+        <tr><td>Typo search for "hydrolic" (30,025 keys)</td><td>5,765&nbsp;&micro;s, compared every key</td>
+            <td>12&nbsp;&micro;s, compared 37 keys (~480&times; faster, same results)</td></tr>
+        <tr><td>Typing a name, 9 keystrokes</td><td>137&nbsp;&micro;s (linear prefix scan)</td>
+            <td>32&nbsp;&micro;s with the trie (~4&times; faster)</td></tr>
+        <tr><td>Building the index for 10,000 parts</td><td>&mdash;</td><td>about 0.15&nbsp;s, in the background</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <h2 id="narrative">Narrative</h2>
+    <div class="narrative">
+
+<p>My artifact was created while taking CS360, it is a very basic inventory app with most of it's intended features either not working or not implemented. In it's original form it has four screens: a login, inventory, inventory management, and a screen just for sending a text message and gaining permission. I picked this app because it was the perfect framework to make it something entirely better. In the context of category 2, the orignal does not have any type of algorithms implemented, it queried each keystroke. The enhancement implements a Trie for searching as you type and a BK tree using edit distance for finding items when a type is present. While my weakest enhancement, I believe that these are well implemented with the tests included this time. I think the highlights that show off my abilities are the BK-tree and the tests to benchmark the speeds. Speaking of the benchmark, with 10,000 sample parts, typing the first nine letters of a part name one letter at a time took 137 microseconds with a linear prefix scan and 32 microseconds with the trie, about four times faster. The typo search for "hydrolic" compared only 37 of the 30,025 keys in the BK-tree instead of all of them, and finished in 12 microseconds instead of 5,765, about 480 times faster with the same results.</p>
+<p>Outcome three has been met by the decisions I've made in the making of this. Technically, the algorithms I've implemented have a worse time and space complexity compared to original, but in practice its not only more convenient for the user, but in most use cases it will be quicker than typing out the entire name. I also chose to run the typo search only when the prefix search comes up short, since it is the most expenmsive of the two, and allow only 2 edits for sake of the system as well. Outcome four is met through the implemntation of the algorithms. Outcome 2 is met through this narrative.</p>
+<p>For this category I have met exactly what I wanted to do. As I said before, this category didn't take too much time at least for the algortihms themselves, there wasn't much to configure and nothing to delete, just additions.</p>
+<p>The largest issue I ran into was my own inexperience, up until this point I have been able to research my problems or use the documentation provided by android. Same for the algorithms, they are well documented algorithms, I just had to implement them into my app. Writing tests for them was the biggest struggle, I knew what I wanted to benchmark but didn't know how to implement it. I couldn't find the answers I needed in an approprate time so I had to result to AI to give me the ideas of functions I needed to write to perform those benchmarks. Overall, lots of app crashing and test failures, coming from enhancement one, some of the last things added weren't tested in app, so I had to go on a scavenger hunt to fix typos and misplaced functions.</p>
+<p>Resources used for Category 2:</p>
+<p>GeeksforGeeks. (2023, December 26). <em>BK-tree | Introduction &amp; implementation</em>. <a href="https://www.geeksforgeeks.org/dsa/bk-tree-introduction-implementation/?utm_source=chatgpt.com">https://www.geeksforgeeks.org/dsa/bk-tree-introduction-implementation/</a></p>
+<p>GeeksforGeeks. (n.d.). <em>Trie insert and search</em>. <a href="https://www.geeksforgeeks.org/dsa/trie-insert-and-search/?utm_source=chatgpt.com">https://www.geeksforgeeks.org/dsa/trie-insert-and-search/</a></p>
+
+    </div>
+
+    <h2 id="files">Files</h2>
+    <ul>
+      <li><a href="files/enhancement-two-original-search.java" download>Original search function</a></li>
+      <li><a href="files/enhancement-two-new-search.zip" download>New search code</a></li>
+      <li><a href="files/enhancement-two-tests.zip" download>Test suite</a></li>
+    </ul>
+  </main>
+  <footer>
+    <div class="inner">
+      CS 499 Computer Science Capstone &middot; Southern New Hampshire University &middot;
+      <a href="https://github.com/treverA1/CS499Project">Source code on GitHub</a>
+    </div>
+  </footer>
+</body>
+</html>

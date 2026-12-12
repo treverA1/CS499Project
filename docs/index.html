@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Home | Trever Andrew ePortfolio</title>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="inner">
+      <a class="brand" href="index.html">Trever Andrew <span>ePortfolio</span></a>
+      <nav aria-label="Main">
+        <ul>
+        <li><a href="index.html" aria-current="page">Home</a></li>
+        <li><a href="code-review.html">Code Review</a></li>
+        <li><a href="enhancement-one.html">Software Design</a></li>
+        <li><a href="enhancement-two.html">Algorithms</a></li>
+        <li><a href="enhancement-three.html">Databases</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <p class="eyebrow">Trever Andrew &middot; CS 499 Computer Science Capstone &middot; Southern New Hampshire University</p>
+    <h1>Professional Self-Assessment</h1>
+    <div class="actions">
+      <a class="button primary" href="files/professional-self-assessment.pdf">Self-assessment (PDF)</a>
+    </div>
+    <div class="narrative">
+
+<p>I started studying computer science about 4 years ago and my goal is to come out of the military and work as a program manager in defense software development. I want this capstone to show that I am not only capable of writing the code but understanding it well enough to ask the right questions, judge trade-offs, and see risk becomes failure. Most of my leadership experience gained in the service has already been about leading people and making teams, but in the context of computer science, CS250: Software Development cycle gave me the outline I needed to apply it. Working through a project in scrum; creating small objectives to accomplish through short sprints through use cases and user stories.</p>
+<p>As for communication with stockholders, I already have experience briefing decision makers on the important details and leaving out the ones that don't need to be said. The computer science program gave the technical writing to go with that, expressing those skills in CS230 and creating a software design document for a client's game. For this capstone, I also talked and wrote for an audience: a code review aimed towards peers/ higher-level management and the narratives that explain design decisions. I believe this communication is a two way road with several traffic filters, stockholders generally don't know software development and demands/ wants do not reflect the capabilities my team may or may not have or our software has. I think its important to shutdown or filter out ideas that are too far outside the scope of a project for the productivity and sanity of the development team; some things should just remain at a higher level to keep people from being stressed out, unless it truly effects development.</p>
+<p>My management and leadership are the least of my skills displayed throughout this program though. In CS 300: Data Structures and Algorithms I learned that the choice of data structure can matter more than how well the code is written. Building a course-planning tool, I compared vectors, hash tables, and binary search trees by their running time and chose one based on how the data would actually be used. CS 370: Current/Emerging Trends in Computer Science took that further, where I trained an agent with Q-learning to find its way through a maze, and saw an algorithm improve itself through trial and error.</p>
+<p>My software engineering foundation came from building real projects in several languages: C++ in CS 210 and in CS 330, where I built a 3D scene with OpenGL; Java in CS 320, where I wrote JUnit tests for contact, task, and appointment services and learned to test the edge cases first; and the Android app in CS 360 that became my capstone artifact. In CS 465: Full Stack Development I built a travel booking site with the MEAN stack, an Express REST API, and an Angular admin page, which was my first time connecting a front end to a server I wrote myself.</p>
+<p>CS 305: Software Security changed how I look at code. Working on a project for a financial company, I added a checksum to verify data integrity, set up HTTPS with a certificate, and ran a dependency check to find vulnerable libraries before an attacker could. The main lesson was to assume someone will try to break the system and design for it from the start.</p>
+<p><strong><u>Portfolio quick look:</u></strong></p>
+<p>The portfolio is built around one artifact: the inventory app I created in CS 360: Mobile Architecture and Programming, which I turned into a inventory tracker. Rather than improving three unrelated projects, I enhanced one app for continuity, so each enhancement builds on the one before and the final result is one complete system.</p>
+<ul>
+<li><p><strong>Code review.</strong> A recorded walkthrough of the original app, class by class, covering its structure, logic, efficiency, security, testing, and documentation, and the plan for each enhancement.</p></li>
+<li><p><strong>Enhancement One: Software Design and Engineering.</strong> The app was restructured from screens that did everything into a layered MVVM architecture with ViewModels and repositories, its login bypasses were closed, and passwords, roles, lockout, and database migrations were rebuilt the way a production app would need them.</p></li>
+<li><p><strong>Enhancement Two: Algorithms and Data Structures.</strong> A custom search engine (trie, BK-tree, and edit distance) replaced the per-keystroke exact-match query, with tests and benchmarks that measure the improvement.</p></li>
+<li><p><strong>Enhancement Three: Databases.</strong> A Flask and MongoDB REST API became the shared source of truth, with role-based access, atomic stock updates, an audit trail of every change, and supervisor reports, while the phone keeps a read-only cache so parts can still be looked up offline. The server has its own pytest suite of 55 tests that runs automatically on every push.</p></li>
+</ul>
+
+    </div>
+
+    <h2 id="outcomes">Course Outcomes at a Glance</h2>
+    <div class="table-wrap">
+    <table class="data">
+      <thead><tr><th>Outcome</th><th>Where it is shown</th></tr></thead>
+      <tbody>
+        <tr><td>1. Collaborative environments that support decision making</td>
+            <td>Git branches and tags, CI, code review, supervisor reports (<a href="enhancement-three.html">Databases</a>)</td></tr>
+        <tr><td>2. Professional oral, written, and visual communication</td>
+            <td><a href="code-review.html">Code review video</a>, narratives, this site</td></tr>
+        <tr><td>3. Designing and evaluating solutions with trade-offs</td>
+            <td>All three enhancements, especially <a href="enhancement-two.html">Algorithms</a></td></tr>
+        <tr><td>4. Well-founded techniques, skills, and tools</td>
+            <td>MVVM and Jetpack, trie and BK-tree, Flask, MongoDB, JUnit, pytest</td></tr>
+        <tr><td>5. Security mindset</td>
+            <td><a href="enhancement-one.html">Software Design</a> and <a href="enhancement-three.html">Databases</a></td></tr>
+      </tbody>
+    </table>
+    </div>
+  </main>
+  <footer>
+    <div class="inner">
+      CS 499 Computer Science Capstone &middot; Southern New Hampshire University &middot;
+      <a href="https://github.com/treverA1/CS499Project">Source code on GitHub</a>
+    </div>
+  </footer>
+</body>
+</html>

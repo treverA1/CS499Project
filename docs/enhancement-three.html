@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Databases | Trever Andrew ePortfolio</title>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="inner">
+      <a class="brand" href="index.html">Trever Andrew <span>ePortfolio</span></a>
+      <nav aria-label="Main">
+        <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="code-review.html">Code Review</a></li>
+        <li><a href="enhancement-one.html">Software Design</a></li>
+        <li><a href="enhancement-two.html">Algorithms</a></li>
+        <li><a href="enhancement-three.html" aria-current="page">Databases</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <p class="eyebrow">Enhancement Three</p>
+    <h1>Databases</h1>
+    <table class="facts">
+      <tr><th>Artifact</th><td>Same inventory app, plus a new Python server in the <code>server</code> folder</td></tr>
+    </table>
+    <div class="actions">
+      <a class="button primary" href="files/narrative-enhancement-three.pdf">Narrative (PDF)</a>
+      <a class="button" href="https://github.com/treverA1/CS499Project/tree/enhancement-3-databases">Enhanced code on GitHub</a>
+      <a class="button" href="https://github.com/treverA1/CS499Project/tree/v1">Original code on GitHub</a>
+    </div>
+
+    <h2>What Changed</h2>
+    <ul>
+      <li><strong>Layered Flask API</strong> (routes, services, repositories, schemas) with one consistent JSON error format.</li>
+      <li><strong>MongoDB that enforces its own rules:</strong> <code>$jsonSchema</code> validators refuse negative stock,
+          unknown reasons, and unhashed passwords; indexes match the queries.</li>
+      <li><strong>Stock that stays correct:</strong> a conditional atomic update keeps quantity from going below zero, and a
+          multi-document transaction saves each change together with its audit record, or neither.</li>
+      <li><strong>Accountability:</strong> every change records who, why, and the quantity after; resent requests are
+          recognized and applied only once.</li>
+      <li><strong>Security:</strong> bcrypt, expiring JWTs, login rate limiting and lockout, role checks on the server,
+          and rejection of NoSQL injection.</li>
+      <li><strong>Supervisor reports</strong> from aggregation pipelines: low stock, usage with days of stock left,
+          activity by user, and totals by location.</li>
+      <li><strong>Automated tests:</strong> a pytest suite that runs against a real MongoDB test database, plus a
+          GitHub Actions workflow to run it automatically.</li>
+    </ul>
+
+    <h2 id="narrative">Narrative</h2>
+    <div class="narrative">
+
+<p>As described before in the last two narratives, my artifact comes from CS360. It was a basic inventory management app with four screens; a login, inventory, inventory management, and a screen just for sending a text message and gaining permission. As it stands with the enhancements already done to it, the app doesn't have any type database that is shared across multiple devices. Meaning each item put into it is only saved locally. Not ideal for an app that will be used by multiple people in a warehouse // parts depot. This is why I chose the artifact for category 3, creating a full-stack for the app to have a database that can be accessed by multiple devices at the same time.</p>
+<p>Outcome 5 is met by the implementation of bcrypt, JWTs that expire, role are checked on server and protection from NoSQL injection by blocking certain inputs. Outcome 4 is met by using industry standard tools such as MongoDB, validators, indices, etc. Outcome 1 is met by generating reports with activities and locations to give supervision decision making materials for supply and manning. Outcome 1 is also met by having a shared live data system that lets several users work from the same inventory.</p>
+<p>Enhancement for category 3 is complete and tested, but not quite implemented into the rest of the app. I have to decide whether to leave room still functional and use it as an offline backup (Ideal for an actual launch of such an app, but going to be very time consuming.) or ditching room and configuring for MongoDB, making it an online-only (easier to configure for, not ideal for consumers, but shouldn't be an unreasonable ask for a warehouse.) This is also added onto the the other things I have left on the table; Category 1 testing, barcode scanner, room configuration. This has made me think of how to prioritize items when starting a new project:</p>
+<ol type="1">
+<li><p>Core features (Login, UI, database, full-stack etc.)</p></li>
+<li><p>Testing / Bug fixing</p></li>
+<li><p>Secondary features (Barcode scanner, Algorithms, all the user friendly items.)</p></li>
+</ol>
+<p>Given that these are all separate artifacts and the feedback for this artifact was satisfactory, I will submit the redone artifacts as is. Configuring room to create an entire working app is not a requirement of the assignment and have spent the extra time fixing bugs. If I were to keep room this is how I would do it:</p>
+<ul>
+<li><p>Use Retrofit library to connect the app to the database</p></li>
+<li><p>Log in goes straight to Server skipping room</p></li>
+<li><p>Delete old DAO methods and Room database methods, use room as a cache using LiveData for the screens but any changes are sent to server database.</p></li>
+<li><p>Create new Room migration</p></li>
+</ul>
+<p>Continuing use of room would allow the app to run offline, creating a cache of changes when internet service comes back.</p>
+<p></p>
+<p><strong>References used throughout project development:</strong></p>
+<p>Dyouri, A., &amp; MacDonald, B. (2022, February 14). <em>How to use MongoDB in a Flask application</em>. DigitalOcean. <a href="https://www.digitalocean.com/community/tutorials/how-to-use-mongodb-in-a-flask-application?utm_source=chatgpt.com">https://www.digitalocean.com/community/tutorials/how-to-use-mongodb-in-a-flask-application</a></p>
+<p>MongoDB. (n.d.). <em>MongoDB manual tutorials</em>. <a href="https://www.mongodb.com/docs/manual/tutorial/?utm_source=chatgpt.com">https://www.mongodb.com/docs/manual/tutorial/</a></p>
+<p>MongoDB. (n.d.). <em>Setting up Flask with MongoDB</em>. <a href="https://www.mongodb.com/resources/products/compatibilities/setting-up-flask-with-mongodb?utm_source=chatgpt.com">https://www.mongodb.com/resources/products/compatibilities/setting-up-flask-with-mongodb</a></p>
+
+    </div>
+
+    <h2 id="files">Files</h2>
+    <ul>
+      <li><a href="files/enhancement-three-original-database.zip" download>Original database code</a></li>
+      <li><a href="files/enhancement-three-server-code.zip" download>New database (server) code</a></li>
+    </ul>
+  </main>
+  <footer>
+    <div class="inner">
+      CS 499 Computer Science Capstone &middot; Southern New Hampshire University &middot;
+      <a href="https://github.com/treverA1/CS499Project">Source code on GitHub</a>
+    </div>
+  </footer>
+</body>
+</html>
