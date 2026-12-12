@@ -12,7 +12,7 @@ class LoginSchema(Schema):
     username = fields.String(required = True, validate=validate.Length(min = 1, max= 30))
     password = fields.String(required = True, validate=[validate.Length(min = 1), _password_fits_bcrypt])
 
-class RegisterSchema(Scehma):
+class RegisterSchema(Schema):
     username = fields.String(required = True, validate = USERNAME)
     password = fields.String(required = True, validate=[validate.Length(min = 8), _password_fits_bcrypt])
     role = fields.String(validate=validate.OneOf(["SUPERVISOR", "TECHNICIAN"]))

@@ -14,7 +14,7 @@ import com.example.myapplication.ui.RequireLoginActivity;
 import com.example.myapplication.ui.inventory.InventoryActivity;
 import com.example.myapplication.R;
 
-public class LoginActivity extends RequireLoginActivity {
+public class LoginActivity extends AppCompatActivity {
 
     private LoginViewModel viewModel;
     private EditText nameText;

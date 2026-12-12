@@ -42,13 +42,6 @@ public class ManagePartActivity extends RequireLoginActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         if (isFinishing()) return;
-
-        // Technicians can look up and adjust parts but can't add or remove them
-        if (!viewModel.isSupervisor()) {
-            findViewById(R.id.addSection).setVisibility(View.GONE);
-            removeBtn.setVisibility(View.GONE);
-        }
-
         setContentView(R.layout.activity_manage_part);
 
         searchText = findViewById(R.id.searchText);
@@ -70,6 +63,12 @@ public class ManagePartActivity extends RequireLoginActivity {
         resultsList.setAdapter(resultsAdapter);
 
         viewModel = new ViewModelProvider(this, ManagePartViewModel.FACTORY).get(ManagePartViewModel.class);
+
+        // Technicians can look up and adjust parts but can't add or remove them
+        if (!viewModel.isSupervisor()) {
+            findViewById(R.id.addSection).setVisibility(View.GONE);
+            removeBtn.setVisibility(View.GONE);
+        }
 
         viewModel.getSearchResults().observe(this, results -> {
             resultsAdapter.submitList(results);

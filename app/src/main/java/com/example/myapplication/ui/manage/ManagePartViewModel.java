@@ -75,8 +75,8 @@ public class ManagePartViewModel extends ViewModel {
     }
 
     public LiveData<ItemDB> getSelectedPart() { return selectedPart; }
-    public LiveData<String> getMessage()      { return message; }
-    public void messageShown()                { message.setValue(null); }
+    public LiveData<String> getMessage() { return message; }
+    public void messageShown() { message.setValue(null); }
 
     public void selectPart(int id) {
         selectedId.setValue(id);

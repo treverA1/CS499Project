@@ -16,7 +16,7 @@ public class TrieTest {
     public void setUp() {
         trie = new Trie();
         trie.insert("hydraulic pump", 1);
-        trie.insert("hydraulic filter", 2);
+        trie.insert("hydraulic arm", 2);
         trie.insert("hose clamp", 3);
         trie.insert("pump", 1);
     }

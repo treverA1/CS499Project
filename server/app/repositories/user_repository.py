@@ -4,11 +4,11 @@ from pymongo import ReturnDocument
 
 
 class UserRepository:
-    def __init__(selfself, db):
-        self,users = db["users"]
+    def __init__(self, db):
+        self.users = db["users"]
 
-    def find_by_username(selfself, username):
-        return self.users.count_documents({})
+    def find_by_username(self, username):
+        return self.users.find_one({"username": username})
 
     def count(self):
         return self.users.count_documents({})

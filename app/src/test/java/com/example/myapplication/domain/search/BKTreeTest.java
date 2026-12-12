@@ -40,10 +40,7 @@ public class BKTreeTest {
         assertTrue(new BKTree().findWithin("pump", 2).isEmpty());
     }
 
-    /**
-     * The pruning must never skip a real match. Compare against checking every word,
-     * across many random words and queries.
-     */
+
     @Test
     public void matchesBruteForce_onRandomData() {
         Random random = new Random(42);

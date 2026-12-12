@@ -47,7 +47,7 @@ public class PartSearchIndexTest {
         assertTrue(found.contains(2));
     }
 
-    /** The original search was case-sensitive; this must find it anyway. */
+    //The original search was case-sensitive; this must find it anyway.
     @Test
     public void search_ignoresCaseAndExtraSpaces() {
         assertEquals(ids("hydraulic pump"), ids("  HYDRAULIC   Pump "));
@@ -77,7 +77,7 @@ public class PartSearchIndexTest {
         assertEquals(4, (int) ids("fuel pump").get(0));
     }
 
-    /** The original showed "Item Not Found" for an empty box. */
+    // The original showed "Item Not Found" for an empty box.
     @Test
     public void emptyQuery_returnsNothing() {
         assertTrue(ids("").isEmpty());

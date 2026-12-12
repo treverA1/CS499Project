@@ -12,15 +12,10 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Random;
 
-/**
- * Compares the original search approach with the new structures on 10,000 sample parts.
- * Prints timings to the test output. It only asserts correctness, never speed, because
- * timings vary by machine.
- *
- * "Original approach" here is a linear scan with an exact, case-sensitive comparison:
- * the same O(n) work the original Room query did per keystroke (without an index on itemName),
- * minus the database overhead, so the real original was slower than this.
- */
+
+ //Compares the original search approach with the new structures on 10,000 sample parts.
+ // Prints timings to the test output. It only asserts correctness, never speed, because timings vary by machine.
+
 public class SearchBenchmarkTest {
 
     private static final int PART_COUNT = 10_000;
@@ -93,7 +88,7 @@ public class SearchBenchmarkTest {
                      trie.withPrefix(last, Integer.MAX_VALUE));
     }
 
-    /** What prefix search would cost without a trie: check every key. O(n) per keystroke. */
+    // What prefix search would cost without a trie: check every key. O(n) per keystroke.
     private static List<Integer> linearPrefixScan(List<String> keys, String prefix, int limit) {
         List<Integer> found = new ArrayList<>();
         for (int i = 0; i < keys.size() && found.size() < limit; i++) {
@@ -135,7 +130,7 @@ public class SearchBenchmarkTest {
         assertEquals(bruteMatches, treeMatches);   // same answers, less work
     }
 
-    /** The original approach: check every part for an exact, case-sensitive name match. */
+    //The original approach: check every part for an exact, case-sensitive name match.
     private static ItemDB originalSearch(String typed) {
         for (ItemDB p : parts) if (p.itemName.equals(typed)) return p;
         return null;
