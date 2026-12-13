@@ -6,7 +6,8 @@
     android:layout_height="match_parent"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:orientation="vertical"
-    android:padding="16dp">
+    android:padding="16dp"
+    android:fitsSystemWindows="true">
 
     <TextView
         android:id="@+id/textGreeting"
@@ -20,6 +21,9 @@
 
     <EditText
         android:id="@+id/passwordText"
+        android:hint="Password"
+        android:inputType="textPassword"
+        android:autofillHints="password"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="268dp"
@@ -37,6 +41,9 @@
 
     <EditText
         android:id="@+id/nameText"
+        android:hint="Username"
+        android:inputType="text"
+        android:autofillHints="username"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="180dp"
