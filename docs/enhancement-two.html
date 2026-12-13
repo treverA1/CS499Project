@@ -39,8 +39,7 @@
       <li><strong>Trie</strong> for search as you type: cost depends on what was typed and how many results there are,
           not on the size of the inventory.</li>
       <li><strong>BK-tree</strong> for typos, organized by edit distance, so "hydrolic pump" still finds "Hydraulic Pump."</li>
-      <li><strong>Levenshtein edit distance</strong> with the Wagner&ndash;Fischer dynamic programming method, using two rows
-          of memory.</li>
+      <li><strong>Levenshtein edit distance</strong><li>
       <li><strong>One ranked index</strong> over names, each word, and part numbers: exact, then prefix, then closest typo.</li>
       <li><strong>No query per keystroke:</strong> the index rebuilds in the background only when parts change, and typing
           is debounced by 150&nbsp;ms.</li>

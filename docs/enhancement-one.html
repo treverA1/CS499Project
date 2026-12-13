@@ -38,8 +38,8 @@
     <ul>
       <li><strong>MVVM architecture.</strong> Activities only display data; ViewModels hold screen logic; repositories are
           the only code that touches the database; database work moved off the main thread.</li>
-      <li><strong>Authentication rebuilt.</strong> Salted PBKDF2 password hashing (600,000 iterations), constant-time
-          comparison, account lockout after five failures, and equal response time for unknown usernames.</li>
+      <li><strong>Authentication rebuilt.</strong> Salted PBKDF2 password hashing, constant-time comparison, 
+          account lockout after five failures, and equal response time for unknown usernames.</li>
       <li><strong>Roles.</strong> Supervisors add and remove parts; technicians look up and adjust them. The rule is enforced in
           the ViewModel, not only by hiding buttons.</li>
       <li><strong>Both login bypasses closed.</strong> The password is actually checked, and every screen except login is
